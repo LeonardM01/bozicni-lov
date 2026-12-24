@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nalaz analize</title>
+<style>
+  :root { --bg:#0e1a24; --card:#162733; --ink:#f1f6f9; --muted:#a8bccb; --accent:#e5b453; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .hero { position:relative; height:62vh; min-height:360px; background:#223 url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Plitvice_Lakes_11.jpg/1280px-Plitvice_Lakes_11.jpg") center 40%/cover no-repeat; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,26,36,0) 45%, var(--bg) 100%); }
+  .snow { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .flake { position:absolute; top:-10px; color:#fff; opacity:.85; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(70vh) translateX(20px); } }
+  main { position:relative; z-index:2; max-width:480px; margin:-90px auto 0; padding:0 18px 40px; }
+  .tag { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:30px; margin:6px 0 16px; line-height:1.2; }
+  .report { background:var(--card); border-radius:14px; padding:18px; }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #24394a; }
+  .row:last-child { border-bottom:0; }
+  .row span:first-child { color:var(--muted); }
+  .row span:last-child { text-align:right; }
+  .result { margin-top:16px; padding:18px; border-radius:14px; border:2px solid var(--accent); text-align:center; }
+  .result .big { font-size:22px; font-weight:700; color:var(--accent); }
+  .love { text-align:center; font-size:18px; margin:26px 0 8px; }
+  .credit { font-size:11px; color:#6f8798; text-align:center; margin-top:28px; }
+  .credit a { color:#6f8798; }
+</style>
+</head>
+<body>
+<div class="hero"><div class="snow" id="snow"></div></div>
+<main>
+  <div class="tag">Laboratorij Djed Božićnjak · Nalaz analize</div>
+  <h1>Čestitamo, analiza je gotova! 🎄</h1>
+
+  <div class="report">
+    <div class="row"><span>Uzorak</span><span>Dora &amp; Leonard</span></div>
+    <div class="row"><span>Metoda</span><span>Božićni lov na blago</span></div>
+    <div class="row"><span>Datum</span><span>24. 12. 2026.</span></div>
+    <div class="row"><span>Dijagnoza</span><span>hitno potreban odmor u prirodi</span></div>
+    <div class="row"><span>Status</span><span>unutar specifikacije ✔</span></div>
+  </div>
+
+  <div class="result">
+    <div>Propisana terapija:</div>
+    <div class="big">Vikend na Plitvičkim jezerima</div>
+    <div>ožujak 2027. · samo nas dvoje</div>
+  </div>
+
+  <p class="love">Sretan Božić, ljubavi. ❤️</p>
+
+  <p class="credit">Fotografija: „Winter Wonderland”, Plitvice, prosinac 2016., Drewdoggydizzle,
+    <a href="https://commons.wikimedia.org/wiki/File:Plitvice_Lakes_11.jpg">Wikimedia Commons</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</main>
+<script>
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (8 + Math.random() * 12) + 'px';
+    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(f);
+  }
+</script>
+</body>
+</html>
